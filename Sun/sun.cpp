@@ -358,10 +358,8 @@ struct Project
 #else
 		auto hash = soup::joaat::hash("linux");
 #endif
-		if (prog != "clang")
-		{
-			hash = soup::joaat::concat(hash, prog);
-		}
+		hash = soup::joaat::concat(hash, prog);
+		hash = soup::joaat::concat(hash, cpp_version);
 		if (opt_rtti)
 		{
 			hash = soup::joaat::concat(hash, "rtti");
